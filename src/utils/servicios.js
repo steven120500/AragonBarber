@@ -3,9 +3,9 @@
 // la agenda (cobro y plan mensual) y el cálculo de horarios disponibles.
 
 export const SERVICIOS = [
-  { id: 'Corte', nombre: 'Corte', duracion: 60, precio: 4000 },
-  { id: 'Barba', nombre: 'Barba', duracion: 30, precio: 2000 },
-  { id: 'Combo', nombre: 'Corte y Barba', duracion: 60, precio: 6000 },
+  { id: 'Corte', nombre: 'Corte', duracion: 60, precio: 5000 },
+  { id: 'Barba', nombre: 'Barba', duracion: 30, precio: 3000 },
+  { id: 'Combo', nombre: 'Corte y Barba', duracion: 60, precio: 7000 },
 ];
 
 export const HORA_APERTURA = 8;   // 8:00 AM
@@ -18,9 +18,9 @@ const normalizar = (servicio) => (servicio || '').toLowerCase();
 // Precio por nombre de servicio (acepta nombres antiguos guardados en la base de datos)
 export const precioServicio = (servicio) => {
   const s = normalizar(servicio);
-  if (s.includes('corte y barba') || s.includes('combo')) return 6000;
-  if (s.includes('barba') && !s.includes('corte')) return 2000;
-  return 4000;
+  if (s.includes('corte y barba') || s.includes('combo')) return 7000;
+  if (s.includes('barba') && !s.includes('corte')) return 3000;
+  return 5000;
 };
 
 // Duración en minutos: solo barba dura 30, todo lo demás 60
