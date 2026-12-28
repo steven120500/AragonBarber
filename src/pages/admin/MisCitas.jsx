@@ -154,7 +154,7 @@ export default function MisCitas() {
       fecha: f.fecha,
       hora: `${formFija.hora}:00`,
       servicio: f.servicio,
-      precio: precioServicio(f.servicio),
+      precio: precioServicio(f.servicio, f.fecha),
       estado: 'pendiente'
     }));
 
@@ -305,7 +305,7 @@ export default function MisCitas() {
   const iniciarCobro = (cita) => {
     setCitaActiva(cita);
     // Usa el precio guardado en la cita; si no tiene (citas antiguas), el precio oficial del servicio
-    setPrecioEditable(Number(cita.precio) > 0 ? Number(cita.precio) : precioServicio(cita.servicio));
+    setPrecioEditable(Number(cita.precio) > 0 ? Number(cita.precio) : precioServicio(cita.servicio, cita.fecha));
     setIsModalPagoOpen(true);
   };
 
@@ -606,7 +606,7 @@ export default function MisCitas() {
                 </div>
                 <select className="adm-input" value={item.servicio} disabled={item.pasada} onChange={e => cambiarServicioFecha(idx, e.target.value)} style={{ width: 'auto', minWidth: '170px', minHeight: '40px', padding: '0.45rem 2.2rem 0.45rem 0.7rem', fontSize: '0.85rem' }}>
                   {SERVICIOS.map(serv => (
-                    <option key={serv.id} value={serv.nombre}>{serv.nombre === 'Corte y Barba' ? serv.nombre : `Solo ${serv.nombre}`} ({formatearPrecio(serv.precio)})</option>
+                    <option key={serv.id} value={serv.nombre}>{serv.nombre === 'Corte y Barba' ? serv.nombre : `Solo ${serv.nombre}`} ({formatearPrecio(precioServicio(serv.nombre, item.fecha))})</option>
                   ))}
                   <option value="ninguno">— No agendar —</option>
                 </select>

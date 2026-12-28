@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import BookingForm from './BookingForm';
-import { SERVICIOS } from '../../utils/servicios';
+import { SERVICIOS, FECHA_PRECIOS_NUEVOS, precioServicio } from '../../utils/servicios';
+import { hoyCR, formatearFechaCorta } from '../../utils/formato';
 
 export default function BookingWrapper() {
   const [step, setStep] = useState('selection');
@@ -18,7 +19,9 @@ export default function BookingWrapper() {
     id: serv.id,
     name: serv.nombre,
     duration: serv.duracion >= 60 ? `${serv.duracion / 60}h` : `${serv.duracion}min`,
-    price: String(serv.precio),
+    price: String(precioServicio(serv.nombre)),
+    // Aviso del precio nuevo mientras aún no entra en vigor
+    nextPrice: hoyCR() < FECHA_PRECIOS_NUEVOS ? serv.precioNuevo : null,
     ...animaciones[i % animaciones.length],
   }));
 
@@ -101,6 +104,11 @@ export default function BookingWrapper() {
                   <p style={{ color: 'var(--gold)', fontSize: '1.2rem', fontWeight: 'bold', margin: 0 }}>
                     ₡{parseInt(s.price).toLocaleString()}
                   </p>
+                  {s.nextPrice && (
+                    <p style={{ color: 'var(--grey)', fontSize: '0.85rem', margin: 0 }}>
+                      Citas desde el {formatearFechaCorta(FECHA_PRECIOS_NUEVOS)}: ₡{s.nextPrice.toLocaleString()}
+                    </p>
+                  )}
                 </div>
               </div>
             ))}

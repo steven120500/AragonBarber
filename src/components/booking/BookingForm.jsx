@@ -236,7 +236,7 @@ export default function BookingForm({ selectedService }) {
       email: formData.email, 
       telefono: formData.telefono,
       servicio: selectedService || 'Corte', 
-      precio: precioServicio(selectedService), 
+      precio: precioServicio(selectedService, formData.dia), 
       estado: 'pendiente',
       cancel_token: cancelToken
     }]);

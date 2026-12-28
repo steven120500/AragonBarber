@@ -2,10 +2,16 @@
 // Si cambias un precio o una duración, cámbialo solo aquí: lo usan la página de reservas,
 // la agenda (cobro y plan mensual) y el cálculo de horarios disponibles.
 
+import { hoyCR } from './formato';
+
+// Las citas con fecha desde FECHA_PRECIOS_NUEVOS usan precioNuevo; las anteriores, precio.
+// Cuenta la fecha de la CITA, no el día en que se reserva.
+export const FECHA_PRECIOS_NUEVOS = '2026-12-31';
+
 export const SERVICIOS = [
-  { id: 'Corte', nombre: 'Corte', duracion: 60, precio: 5000 },
-  { id: 'Barba', nombre: 'Barba', duracion: 30, precio: 3000 },
-  { id: 'Combo', nombre: 'Corte y Barba', duracion: 60, precio: 7000 },
+  { id: 'Corte', nombre: 'Corte', duracion: 60, precio: 4000, precioNuevo: 5000 },
+  { id: 'Barba', nombre: 'Barba', duracion: 30, precio: 2000, precioNuevo: 3000 },
+  { id: 'Combo', nombre: 'Corte y Barba', duracion: 60, precio: 6000, precioNuevo: 7000 },
 ];
 
 export const HORA_APERTURA = 8;   // 8:00 AM
@@ -16,11 +22,14 @@ export const INTERVALO_MIN = 30;
 const normalizar = (servicio) => (servicio || '').toLowerCase();
 
 // Precio por nombre de servicio (acepta nombres antiguos guardados en la base de datos)
-export const precioServicio = (servicio) => {
+// según la fecha de la cita ("AAAA-MM-DD"; por defecto, hoy en Costa Rica)
+export const precioServicio = (servicio, fecha = hoyCR()) => {
   const s = normalizar(servicio);
-  if (s.includes('corte y barba') || s.includes('combo')) return 7000;
-  if (s.includes('barba') && !s.includes('corte')) return 3000;
-  return 5000;
+  let id = 'Corte';
+  if (s.includes('corte y barba') || s.includes('combo')) id = 'Combo';
+  else if (s.includes('barba') && !s.includes('corte')) id = 'Barba';
+  const serv = SERVICIOS.find(x => x.id === id);
+  return fecha >= FECHA_PRECIOS_NUEVOS ? serv.precioNuevo : serv.precio;
 };
 
 // Duración en minutos: solo barba dura 30, todo lo demás 60
